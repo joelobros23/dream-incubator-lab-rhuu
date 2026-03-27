@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Michroma&display=swap');
+
+:root {
+  /* Colors */
+  --color-primary-dark: #0A0F1D; /* Deep almost black blue for main background */
+  --color-secondary-dark: #1E2849; /* Darker blue for card/section backgrounds */
+  --color-accent-purple: #6A38ED; /* Vibrant purple for primary accents */
+  --color-accent-purple-dark: #3F1F94; /* Deeper purple for subtle accents/hover */
+  --color-text-light: #E0E7FF; /* Off-white for general text */
+  --color-text-muted: #A0B0D0; /* Muted text for descriptions */
+  --color-glow: #8B5CF6; /* Lighter, electric purple for glowing effects */
+  --color-gradient-start: #3B0086; /* Darker purple for background gradients */
+  --color-gradient-end: #0A0A2E; /* Very dark blue for background gradients */
+
+  /* Fonts */
+  --font-heading: 'Michroma', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing & Sizing */
+  --border-radius-lg: 1rem;
+  --transition-speed: 0.3s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-light);
+  overflow-x: hidden; /* Prevents horizontal scroll from subtle animations */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-text-light);
+}
+
+/* --- Custom Animations --- */
+
+/* Animated background gradient for hero sections or main layout */
+.bg-gradient-animated {
+  background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Subtle glow effect for cards/containers using a pseudo-element */
+.card-glow-effect {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+  isolation: isolate; /* Ensures z-index for pseudo-element */
+}
+
+.card-glow-effect::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0%,
+    transparent 15%,
+    var(--color-glow) 30%,
+    transparent 45%,
+    transparent 70%,
+    var(--color-glow) 85%,
+    transparent 100%
+  );
+  transform-origin: center;
+  z-index: -1;
+  animation: rotateGlow 8s linear infinite;
+  opacity: 0.2; /* Subtle default glow */
+  transition: opacity var(--transition-speed) ease;
+}
+
+.card-glow-effect:hover::before {
+  opacity: 0.7; /* More intense on hover */
+  animation-duration: 4s; /* Faster rotation on hover */
+}
+
+@keyframes rotateGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Button hover glow effect */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: all var(--transition-speed) ease;
+}
+
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, var(--color-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width var(--transition-speed) ease, height var(--transition-speed) ease, opacity var(--transition-speed) ease;
+  z-index: -1;
+  opacity: 0;
+}
+
+.btn-glow:hover::before {
+  width: 200%;
+  height: 200%;
+  opacity: 0.5;
+}
+
+.btn-glow:active::before {
+  width: 200%;
+  height: 200%;
+  opacity: 0.7;
+  transition: 0s; /* Instant fill on click */
+}
+
+/* Subtle float animation for elements like icons or small cards */
+@keyframes subtleFloat {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 3s ease-in-out infinite;
+}
+
+/* Fade-in and slide-up animation for new content */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-slide-up {
+  animation: fadeInSlideUp 0.8s ease-out forwards;
+}
+
+/* --- Custom Styles & Effects --- */
+
+/* Glassmorphism/Dream-like blur effect */
+.dream-blur-effect {
+  backdrop-filter: blur(8px) saturate(1.5);
+  background-color: rgba(30, 40, 73, 0.2); /* var(--color-secondary-dark) with transparency */
+  border: 1px solid rgba(139, 92, 246, 0.3); /* var(--color-glow) with transparency */
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-speed) ease;
+}
+
+/* Glowing text effect for key titles/logos */
+.text-glow {
+  text-shadow: 0 0 5px var(--color-glow), 0 0 15px var(--color-glow), 0 0 30px rgba(139, 92, 246, 0.5); /* Multiple layers for depth */
+}
+
+/* Subtle text hover accent */
+.text-hover-accent:hover {
+  color: var(--color-glow);
+  text-shadow: 0 0 5px var(--color-glow);
+  transition: color var(--transition-speed) ease, text-shadow var(--transition-speed) ease;
+}
+
+/* Radial gradient overlay for specific sections (e.g., hero, immersive states) */
+.radial-gradient-overlay {
+  background: radial-gradient(circle at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+}
+
+/* Noise texture overlay for a subtle research-facility aesthetic */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none; /* Allows interaction with elements beneath */
+  z-index: 0; /* Ensures it's behind content but above background */
+}
+
+/* --- Utility Helpers (complementary to Tailwind) --- */
+
+/* Staggered animation delays for sequential reveal effects */
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+.animate-delay-600 { animation-delay: 0.6s; }
+.animate-delay-700 { animation-delay: 0.7s; }
+.animate-delay-800 { animation-delay: 0.8s; }
+.animate-delay-900 { animation-delay: 0.9s; }
+.animate-delay-1000 { animation-delay: 1s; }
+
+/* Custom scrollbar styling for dark themes */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-purple-dark);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-purple);
+}
